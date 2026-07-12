@@ -1,0 +1,5 @@
+# Never commit generated/local artifacts.
+*.bak
+*.bak.*
+*.local
+.DS_Store

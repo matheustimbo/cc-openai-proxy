@@ -1,0 +1,27 @@
+# CLIProxyAPI config — installed by cc-openai-proxy.
+# The install script copies this to "$(brew --prefix)/etc/cliproxyapi.conf",
+# replacing __CLAUDEX_TOKEN__ with a freshly generated local token.
+
+# Bind to localhost only. The proxy reuses your OAuth logins — never expose it.
+host: "127.0.0.1"
+port: 8317
+
+tls:
+  enable: false
+
+# Management API disabled (no secret-key).
+remote-management:
+  allow-remote: false
+  secret-key: ""
+
+# Where OAuth tokens (Codex/Claude) are stored after login.
+auth-dir: "~/.cli-proxy-api"
+
+# Downstream auth: the token Claude Code sends as ANTHROPIC_AUTH_TOKEN.
+api-keys:
+  - "__CLAUDEX_TOKEN__"
+
+debug: false
+
+# Retry transient upstream failures (403/408/500/502/503/504).
+request-retry: 3
